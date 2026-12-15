@@ -479,14 +479,14 @@ body[data-screen="app"] .app {
   border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  padding: 22px 14px 16px;
+  padding: 18px 14px 14px;
   position: sticky;
   top: 0;
   height: 100vh;
 }
 
 .side-brand {
-  padding: 0 10px 18px;
+  padding: 0 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -524,13 +524,13 @@ body[data-screen="app"] .app {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
   padding-right: 2px;
 }
 
 .group-label {
   padding: 0 10px;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   font-size: 11.5px;
   font-weight: 500;
   color: var(--muted);
@@ -551,7 +551,7 @@ body[data-screen="app"] .app {
   border: 0;
   background: transparent;
   text-align: left;
-  padding: 8px 10px;
+  padding: 6px 10px;
   border-radius: var(--r-md);
   display: flex;
   align-items: center;
@@ -574,8 +574,8 @@ body[data-screen="app"] .app {
   content: "";
   position: absolute;
   left: 0;
-  top: 7px;
-  bottom: 7px;
+  top: 6px;
+  bottom: 6px;
   width: 2.5px;
   border-radius: 2px;
   background: var(--accent-solid);
@@ -607,75 +607,6 @@ body[data-screen="app"] .app {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.prog-tree-node {
-  display: flex;
-  flex-direction: column;
-}
-
-.prog-row {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.prog-row.has-children .prog-item {
-  padding-right: 34px;
-}
-
-.prog-toggle {
-  position: absolute;
-  right: 4px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-sm);
-  background: transparent;
-  color: var(--muted);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background .12s, color .12s;
-}
-.prog-toggle:hover {
-  background: var(--surface-2);
-  color: var(--ink);
-}
-.prog-toggle svg {
-  width: 14px;
-  height: 14px;
-  display: block;
-  transition: transform .18s ease;
-}
-.prog-toggle[aria-expanded="true"] svg {
-  transform: rotate(90deg);
-}
-
-.prog-children {
-  margin: 2px 0 4px 18px;
-  padding-left: 12px;
-  border-left: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.prog-children[hidden] {
-  display: none;
-}
-
-.prog-item.prog-child {
-  font-size: 13px;
-  padding: 6px 10px;
-  gap: 8px;
-}
-.prog-item.prog-child .prog-ico {
-  width: 18px;
-  height: 18px;
 }
 
 .side-format {
@@ -4586,7 +4517,13 @@ body[data-screen="app"] .app {
       </div>
       <div>
         <div class="group-label">
-          <span>Инфраструктура</span>
+          <span>Сайты и безопасность</span>
+        </div>
+        <div class="prog-list" id="websecList"></div>
+      </div>
+      <div>
+        <div class="group-label">
+          <span>ИИ-инфраструктура</span>
         </div>
         <div class="prog-list" id="infraList"></div>
       </div>
@@ -6037,10 +5974,10 @@ body[data-screen="app"] .app {
   };
 
   /* ========================================================================
-     14 СИСТЕМ КЕРНИТ (10 верхних строк: 6 «Продукты» + 4 «Инфраструктура»; 7 с демо)
+     14 СИСТЕМ КЕРНИТ (3 плоские группы: 5 «Продукты» + 4 «Сайты и безопасность» + 5 «ИИ-инфраструктура»; 7 с демо)
      ======================================================================== */
   const PROGRAMS = [
-    /* ---- ГРУППА 1: ПРОДУКТЫ (6 ВЕРХНИХ СТРОК → 9 СИСТЕМ) ---- */
+    /* ---- ГРУППА 1: ПРОДУКТЫ (5 СИСТЕМ) ---- */
     {
       id: "korund",
       section: "products",
@@ -6245,9 +6182,10 @@ body[data-screen="app"] .app {
         limits: "Требует клиент Telegram на смартфоне менеджера; геопозиция запрашивается только по действию пользователя."
       }
     },
+    /* ---- ГРУППА 2: САЙТЫ И БЕЗОПАСНОСТЬ (4 СИСТЕМЫ) ---- */
     {
       id: "nonius",
-      section: "products",
+      section: "websec",
       hasDemo: true,
       icon: "gauge",
       name: "Нониус",
@@ -6287,8 +6225,7 @@ body[data-screen="app"] .app {
     },
     {
       id: "cauldron",
-      section: "products",
-      parent: "nonius",
+      section: "websec",
       hasDemo: false,
       icon: "lockBox",
       name: "Каулдрон",
@@ -6327,8 +6264,7 @@ body[data-screen="app"] .app {
     },
     {
       id: "argus",
-      section: "products",
-      parent: "nonius",
+      section: "websec",
       hasDemo: false,
       icon: "shield",
       name: "Аргус",
@@ -6367,8 +6303,7 @@ body[data-screen="app"] .app {
     },
     {
       id: "kernit-mcp",
-      section: "products",
-      parent: "nonius",
+      section: "websec",
       hasDemo: false,
       primaryExternalUrl: "https://kernit.ru/",
       primaryExternalLabel: "Открыть kernit.ru ↗",
@@ -6408,7 +6343,7 @@ body[data-screen="app"] .app {
       }
     },
 
-    /* ---- ГРУППА 2: ИНФРАСТРУКТУРА (4 ВЕРХНИХ СТРОКИ → 5 СИСТЕМ) ---- */
+    /* ---- ГРУППА 3: ИИ-ИНФРАСТРУКТУРА (5 СИСТЕМ) ---- */
     {
       id: "menzul",
       section: "infra",
@@ -6452,7 +6387,6 @@ body[data-screen="app"] .app {
     {
       id: "sovet",
       section: "infra",
-      parent: "menzul",
       hasDemo: false,
       icon: "council",
       name: "Совет",
@@ -6659,11 +6593,7 @@ body[data-screen="app"] .app {
     menzulScenario: "feature",
     menzulPhase: "before", // before | running | rechecking | after
     menzulBranchId: "mf1",
-    menzulFixed: false,
-    expandedGroups: {
-      nonius: false,
-      menzul: false
-    }
+    menzulFixed: false
   };
 
   function formatRub(n) {
@@ -6700,74 +6630,32 @@ body[data-screen="app"] .app {
   }
 
   /* ========================================================================
-     РЕНДЕР САЙДБАРА (вложенное дерево: 10 верхних строк → 14 систем)
+     РЕНДЕР САЙДБАРА (3 плоские группы: 5 + 4 + 5 = 14 систем)
      ======================================================================== */
-  function getChildrenOf(parentId) {
-    return PROGRAMS.filter(p => p.parent === parentId);
-  }
-
   function getVisibleProgramIds() {
     const ids = [];
-    ["products", "infra"].forEach(section => {
-      PROGRAMS.filter(p => p.section === section && !p.parent).forEach(p => {
+    ["products", "websec", "infra"].forEach(section => {
+      PROGRAMS.filter(p => p.section === section).forEach(p => {
         ids.push(p.id);
-        const kids = getChildrenOf(p.id);
-        if (kids.length && state.expandedGroups[p.id]) {
-          kids.forEach(c => ids.push(c.id));
-        }
       });
     });
     return ids;
   }
 
   function renderSidebar() {
-    const renderNode = (p) => {
-      const kids = getChildrenOf(p.id);
-      const hasKids = kids.length > 0;
-      const isExpanded = hasKids && Boolean(state.expandedGroups[p.id]);
+    const renderItem = (p) => {
       const isActive = p.id === state.selectedId;
-
-      if (!hasKids) {
-        return `
-          <div class="prog-row">
-            <button type="button" class="prog-item${isActive ? " active" : ""}" data-id="${p.id}" data-product="${p.id}" aria-current="${isActive ? "page" : "false"}">
-              <span class="prog-ico" aria-hidden="true">${renderMark(p.id, "side")}</span>
-              <span class="prog-item-name">${esc(p.name)}</span>
-            </button>
-          </div>
-        `;
-      }
-
       return `
-        <div class="prog-tree-node">
-          <div class="prog-row has-children">
-            <button type="button" class="prog-item${isActive ? " active" : ""}" data-id="${p.id}" data-product="${p.id}" aria-current="${isActive ? "page" : "false"}">
-              <span class="prog-ico" aria-hidden="true">${renderMark(p.id, "side")}</span>
-              <span class="prog-item-name">${esc(p.name)}</span>
-            </button>
-            <button type="button" class="prog-toggle" data-toggle-group="${p.id}" aria-expanded="${isExpanded ? "true" : "false"}" aria-controls="group-children-${p.id}" aria-label="${isExpanded ? "Свернуть" : "Раскрыть"} связанные модули: ${esc(p.name)}">
-              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 4l4 4-4 4"/>
-              </svg>
-            </button>
-          </div>
-          <div class="prog-children" id="group-children-${p.id}"${isExpanded ? "" : " hidden"}>
-            ${kids.map(c => {
-              const childActive = c.id === state.selectedId;
-              return `
-                <button type="button" class="prog-item prog-child${childActive ? " active" : ""}" data-id="${c.id}" data-product="${c.id}" aria-current="${childActive ? "page" : "false"}">
-                  <span class="prog-ico" aria-hidden="true">${renderMark(c.id, "side")}</span>
-                  <span class="prog-item-name">${esc(c.name)}</span>
-                </button>
-              `;
-            }).join("")}
-          </div>
-        </div>
+        <button type="button" class="prog-item${isActive ? " active" : ""}" data-id="${p.id}" data-product="${p.id}" aria-current="${isActive ? "page" : "false"}">
+          <span class="prog-ico" aria-hidden="true">${renderMark(p.id, "side")}</span>
+          <span class="prog-item-name">${esc(p.name)}</span>
+        </button>
       `;
     };
 
-    document.getElementById("productsList").innerHTML = PROGRAMS.filter(p => p.section === "products" && !p.parent).map(renderNode).join("");
-    document.getElementById("infraList").innerHTML = PROGRAMS.filter(p => p.section === "infra" && !p.parent).map(renderNode).join("");
+    document.getElementById("productsList").innerHTML = PROGRAMS.filter(p => p.section === "products").map(renderItem).join("");
+    document.getElementById("websecList").innerHTML = PROGRAMS.filter(p => p.section === "websec").map(renderItem).join("");
+    document.getElementById("infraList").innerHTML = PROGRAMS.filter(p => p.section === "infra").map(renderItem).join("");
     const current = getProgram(state.selectedId);
     const mobileTitle = document.getElementById("mobileCurrentTitle");
     if (mobileTitle) mobileTitle.textContent = current.name;
@@ -9166,16 +9054,6 @@ body[data-screen="app"] .app {
     state.selectedId = prog.id;
     state.viewMode = initialMode || "overview";
 
-    // Клик по родителю автоматически раскрывает его вложенный модуль;
-    // переход к дочернему пункту гарантирует раскрытие его родителя
-    if (!o.skipAutoExpand) {
-      if (Object.prototype.hasOwnProperty.call(state.expandedGroups, prog.id)) {
-        state.expandedGroups[prog.id] = true;
-      } else if (prog.parent && Object.prototype.hasOwnProperty.call(state.expandedGroups, prog.parent)) {
-        state.expandedGroups[prog.parent] = true;
-      }
-    }
-
     renderSidebar();
     renderMain();
     setDrawerOpen(false);
@@ -9247,16 +9125,6 @@ body[data-screen="app"] .app {
       const cur = document.documentElement.getAttribute("data-theme");
       document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
       syncThemeSwitches();
-      return;
-    }
-
-    const toggleGroupBtn = t.closest("[data-toggle-group]");
-    if (toggleGroupBtn) {
-      const gid = toggleGroupBtn.dataset.toggleGroup;
-      if (gid && Object.prototype.hasOwnProperty.call(state.expandedGroups, gid)) {
-        state.expandedGroups[gid] = !state.expandedGroups[gid];
-        renderSidebar();
-      }
       return;
     }
 
@@ -9674,7 +9542,7 @@ body[data-screen="app"] .app {
       const next = e.key === "ArrowDown"
         ? (cur + 1) % visibleIds.length
         : (cur - 1 + visibleIds.length) % visibleIds.length;
-      selectProduct(visibleIds[next], "overview", { skipAutoExpand: true });
+      selectProduct(visibleIds[next], "overview");
       e.preventDefault();
     }
   });
@@ -9685,9 +9553,6 @@ body[data-screen="app"] .app {
     const matched = findProductByHash(rawHash);
     if (matched) {
       state.selectedId = matched.id;
-      if (matched.parent && Object.prototype.hasOwnProperty.call(state.expandedGroups, matched.parent)) {
-        state.expandedGroups[matched.parent] = true;
-      }
       if (isInit) {
         showScreen("app", { skipHistory: true });
       } else {
